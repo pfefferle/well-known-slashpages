@@ -46,6 +46,18 @@ Example:
 
 If in-use by a website, a request to the `slashpages` well-known resource endpoint must return a valid OPML document using the `text/x-opml`, `application/xml`, or `text/xml` MIME type. It should be served with the `Access-Control-Allow-Origin: *` header, so browser based tools can read it.
 
+## Viewing in a browser
+
+Browsers show an OPML document as a blank page or a raw XML tree, because the data sits in attributes. XSLT stylesheets used to fix this, but browsers are removing XSLT support.
+
+A site that wants the document to be readable in a browser can serve it as `application/xml` and add a script element in the XHTML namespace as the last child of `<head>`:
+
+```xml
+<script xmlns="http://www.w3.org/1999/xhtml" src="/assets/slashpages.js"></script>
+```
+
+Browsers run the script, which can rebuild the page as a list of links. With `text/x-opml`, browsers show the document as plain text or download it instead. This is optional. OPML 2.0 allows elements in other namespaces, so the document stays valid, and consumers should ignore elements they do not know.
+
 ## As an alternative to `/slashes`
 
 `.well-known/slashpages` supplements but does not replace a human readable `/slashes` page. Specific differences include:
